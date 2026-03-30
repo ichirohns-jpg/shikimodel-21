@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>市民相談コンシェルジュ｜志木モデル</title>
+<style>
+:root{
+  --bg:#eef3ef;
+  --card:#ffffff;
+  --subcard:#f5f8f6;
+  --line:#c9d8ce;
+  --main:#2f6b56;
+  --main-dark:#214d3f;
+  --main-soft:#dceee4;
+  --text:#22302a;
+  --muted:#55635c;
+  --send:#2f6b56;
+  --restart:#5a635e;
+  --tel-bg:#ffe8c9;
+  --tel-text:#b65b00;
+  --result-bg:#e6f2ea;
+  --result-border:#b9d8c3;
+  --copy-bg:#eef7f2;
+  --copy-border:#c9ddd0;
+  --warning-bg:#fff3dc;
+  --warning-border:#efce81;
+  --warning-text:#7b5600;
+  --danger-bg:#ffe4e4;
+  --danger-border:#efb2b2;
+  --danger-text:#9d2e2e;
+  --normal-bg:#eef6f1;
+  --normal-border:#cde1d3;
+  --normal-text:#214d3f;
+  --shadow:0 14px 32px rgba(29,52,42,.10);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f6faf7 0%, #edf3ef 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  color:var(--text);
+}
+.wrap{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 28px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid #e5eee8;
+  padding:20px 16px 24px;
+}
+.hero{
+  background:linear-gradient(135deg,#eef8f1 0%, #e3f0e8 100%);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px 16px;
+  margin-bottom:18px;
+}
+.badge{
+  display:inline-block;
+  background:#d0e8d9;
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+h1{
+  font-size:30px;
+  line-height:1.45;
+  text-align:center;
+  color:var(--main-dark);
+  margin:0 0 14px;
+  letter-spacing:.02em;
+}
+h2{
+  font-size:24px;
+  line-height:1.5;
+  color:var(--main-dark);
+  margin:0 0 12px;
+}
+p{
+  font-size:20px;
+  line-height:1.85;
+  margin:10px 0;
+}
+.small{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.75;
+}
+.section{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:2px solid var(--line);
+}
+button{
+  width:100%;
+  border:none;
+  border-radius:18px;
+  padding:22px 16px;
+  font-size:27px;
+  font-weight:800;
+  margin-top:14px;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:none !important;
+  transform:none !important;
+  box-shadow:none;
+}
+button:active,
+button:focus,
+button:hover{
+  transform:none !important;
+  scale:1 !important;
+  outline:none;
+}
+.sendBtn{background:var(--send);color:#fff}
+.resetBtn{background:var(--restart);color:#fff}
+.copyBtn{background:var(--main);color:#fff}
+.tel{
+  display:block;
+  text-decoration:none;
+  background:var(--tel-bg);
+  color:var(--tel-text);
+  border-radius:16px;
+  padding:18px 16px;
+  margin-top:10px;
+  font-size:22px;
+  font-weight:800;
+  border:1px solid #f3d3a2;
+}
+.inputLabel{
+  display:inline-block;
+  background:var(--main-soft);
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+textarea{
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  font-size:20px;
+  line-height:1.8;
+  color:var(--text);
+  background:#fff;
+  appearance:none;
+  -webkit-appearance:none;
+}
+textarea:focus{
+  outline:none;
+  border-color:#7bc28f;
+}
+.examples{
+  background:#f8fbf9;
+  border:2px dashed var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-top:14px;
+}
+.examplesTitle{
+  font-size:16px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin-bottom:8px;
+}
+.exampleList{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+.exampleBtn{
+  width:100%;
+  text-align:left;
+  background:#fff;
+  color:var(--text);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  font-size:18px;
+  font-weight:700;
+  margin-top:0;
+}
+.resultWrap{
+  background:var(--result-bg);
+  border:2px solid var(--result-border);
+  border-radius:20px;
+  padding:16px 14px;
+}
+.resultTitle{
+  font-size:26px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin:0 0 10px;
+}
+.resultCard{
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-top:12px;
+}
+.resultCardTitle{
+  font-size:20px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin:0 0 8px;
+}
+.statusBox{
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  font-weight:700;
+}
+.status-normal{
+  background:var(--normal-bg);
+  border:2px solid var(--normal-border);
+  color:var(--normal-text);
+}
+.status-warning{
+  background:var(--warning-bg);
+  border:2px solid var(--warning-border);
+  color:var(--warning-text);
+}
+.status-danger{
+  background:var(--danger-bg);
+  border:2px solid var(--danger-border);
+  color:var(--danger-text);
+}
+.copyBox{
+  background:var(--copy-bg);
+  border:2px solid var(--copy-border);
+  border-radius:20px;
+  padding:16px 14px;
+}
+.copyArea{
+  width:100%;
+  min-height:150px;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  color:var(--text);
+  background:#fff;
+  resize:vertical;
+}
+.subBox{
+  background:var(--subcard);
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+}
+.loadingBox{
+  display:none;
+  margin-top:14px;
+  background:#f8fbf9;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  color:var(--muted);
+  font-weight:700;
+}
+.hidden{display:none !important}
+@media (max-width:560px){
+  .wrap{padding:14px 12px 24px}
+  .card{padding:18px 14px 22px}
+  h1{font-size:27px}
+  h2{font-size:23px}
+  p{font-size:19px}
+  button{font-size:25px;padding:21px 14px}
+  textarea{font-size:19px;min-height:200px}
+  .exampleBtn{font-size:17px}
+  .copyArea{font-size:17px}
+  .tel{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="hero">
+      <div class="badge">志木モデル AI案内</div>
+      <h1>市民相談コンシェルジュ</h1>
+      <p>困っていることを、そのまま書いてください。AIが内容を整理して、相談先と伝え方を分かりやすく案内します。</p>
+      <a class="tel" href="tel:0484731111">志木市役所 代表 048-473-1111</a>
+      <p class="small">どこに相談すればよいか迷った時は、まずこちらにご相談ください。</p>
+    </div>
+
+    <div class="section">
+      <h2>困っていることを書く</h2>
+      <div class="inputLabel">そのまま書く</div>
+      <textarea id="userInput" placeholder="例：犬の死骸があるんだけど、どこに相談したらいい？"></textarea>
+
+      <div class="examples">
+        <div class="examplesTitle">入力例</div>
+        <div class="exampleList">
+          <button type="button" class="exampleBtn" onclick="fillExample('犬の死骸があるんだけど、どこに相談したらいい？')">犬の死骸があるんだけど、どこに相談したらいい？</button>
+          <button type="button" class="exampleBtn" onclick="fillExample('空き家が崩れそうで心配です。どこに相談したらいいですか？')">空き家が崩れそうで心配です。どこに相談したらいいですか？</button>
+          <button type="button" class="exampleBtn" onclick="fillExample('道路に穴があいていて危ないです。どこに相談したらいいですか？')">道路に穴があいていて危ないです。どこに相談したらいいですか？</button>
+          <button type="button" class="exampleBtn" onclick="fillExample('親の様子が最近心配です。どこに相談したらいいですか？')">親の様子が最近心配です。どこに相談したらいいですか？</button>
+          <button type="button" class="exampleBtn" onclick="fillExample('ごみのことで近所が困っています。どこに相談したらいいですか？')">ごみのことで近所が困っています。どこに相談したらいいですか？</button>
+        </div>
+      </div>
+
+      <button class="sendBtn" onclick="showResult()">相談先を調べる</button>
+      <button class="resetBtn" onclick="resetAll()">入力を消す</button>
+      <div id="loadingBox" class="loadingBox">確認しています… 少しお待ちください。</div>
+    </div>
+
+    <div id="resultSection" class="section hidden">
+      <div class="resultWrap">
+        <div class="resultTitle">まず動くための案内</div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">あなたの相談内容</div>
+          <p id="echoInput"></p>
+        </div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">1. どういう相談か</div>
+          <p id="summaryText"></p>
+        </div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">2. 急ぎそうか</div>
+          <div id="urgencyBox" class="statusBox status-normal"></div>
+        </div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">3. 相談先</div>
+          <p id="contactText"></p>
+          <a class="tel" href="tel:0484731111">志木市役所 代表 048-473-1111</a>
+        </div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">4. このまま電話で伝える内容</div>
+          <p id="phoneText"></p>
+        </div>
+
+        <div class="resultCard">
+          <div class="resultCardTitle">5. 関係する課のリンク</div>
+          <p id="linkTitleText"></p>
+          <a id="linkUrlAnchor" class="tel" href="#" target="_blank" rel="noopener noreferrer">関係する課のページを開く</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="copySection" class="section hidden">
+      <h2>コピー用文章</h2>
+      <div class="copyBox">
+        <textarea id="copyArea" class="copyArea" readonly></textarea>
+        <p class="small">この文章をコピーして、そのまま家族や相談先に共有できます。</p>
+      </div>
+      <button class="copyBtn" onclick="copyResult()">結果をコピーする</button>
+    </div>
+
+    <div id="lineSection" class="section hidden">
+      <h2>志木市公式LINE</h2>
+      <div class="subBox">
+        <p>志木市公式LINEは、入れておくと安心な暮らしのインフラです。必要な情報が入ってくる入口になります。</p>
+        <a class="tel" href="https://line.me/R/ti/p/%40qer3886u" target="_blank" rel="noopener noreferrer">志木市公式LINEを開く</a>
+      </div>
+    </div>
+
+    <div id="backSection" class="section hidden">
+      <h2>もう一度相談する</h2>
+      <button class="sendBtn" onclick="backToInput()">入力画面に戻る</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AI_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby-zwe5dA5C0Lbk3JRAD0cbrBPx00rOo6uO1t55xcJe1in-kjC3wIjUP-hby78yDe6WKw/exec";
+
+function fillExample(text){
+  document.getElementById("userInput").value = text;
+}
+
+function urgencyClassFromText(text){
+  const t = String(text || "");
+  if (t.includes("今すぐ") || t.includes("緊急")) return "status-danger";
+  if (t.includes("早め")) return "status-warning";
+  return "status-normal";
+}
+
+async function showResult(){
+  const input = document.getElementById("userInput").value.trim();
+  if (!input) {
+    alert("困っていることを入力してください。");
+    return;
+  }
+
+  document.getElementById("loadingBox").style.display = "block";
+
+  try {
+    const res = await fetch(AI_WEBAPP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "citizen_concierge",
+        userMessage: input
+      })
+    });
+
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      throw new Error("サーバーの返答を読み取れませんでした。");
+    }
+
+    if (!data.ok) {
+      throw new Error(data.error || "AIの返答を取得できませんでした。");
+    }
+
+    const result = data.result || {};
+
+    document.getElementById("echoInput").textContent = input;
+    document.getElementById("summaryText").textContent = result.summary || "";
+    document.getElementById("urgencyBox").textContent = result.urgency || "";
+    document.getElementById("urgencyBox").className = "statusBox " + urgencyClassFromText(result.urgency || "");
+    document.getElementById("contactText").textContent = result.consultTo || "";
+    document.getElementById("phoneText").textContent = result.howToSay || "";
+    document.getElementById("linkTitleText").textContent = result.linkTitle || "関係する課の案内ページ";
+
+    const linkAnchor = document.getElementById("linkUrlAnchor");
+    linkAnchor.href = result.linkUrl || "https://www.city.shiki.lg.jp/life/sub/2/";
+
+    const copyText = [
+      "【市民相談コンシェルジュの整理結果】",
+      "",
+      "あなたの相談内容",
+      input,
+      "",
+      "どういう相談か",
+      result.summary || "",
+      "",
+      "急ぎそうか",
+      result.urgency || "",
+      "",
+      "相談先",
+      result.consultTo || "",
+      "",
+      "このまま電話で伝える内容",
+      result.howToSay || "",
+      "",
+      "関係する課のリンク",
+      (result.linkTitle || "") + " " + (result.linkUrl || "")
+    ].join("\n");
+
+    document.getElementById("copyArea").value = copyText;
+
+    document.getElementById("resultSection").classList.remove("hidden");
+    document.getElementById("copySection").classList.remove("hidden");
+    document.getElementById("lineSection").classList.remove("hidden");
+    document.getElementById("backSection").classList.remove("hidden");
+
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    alert("うまく返答できませんでした。\n" + err.message);
+  } finally {
+    document.getElementById("loadingBox").style.display = "none";
+  }
+}
+
+async function copyResult(){
+  const area = document.getElementById("copyArea");
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  try {
+    await navigator.clipboard.writeText(area.value);
+    alert("結果をコピーしました。");
+  } catch (e) {
+    document.execCommand("copy");
+    alert("結果をコピーしました。");
+  }
+}
+
+function backToInput(){
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetAll(){
+  document.getElementById("userInput").value = "";
+  document.getElementById("resultSection").classList.add("hidden");
+  document.getElementById("copySection").classList.add("hidden");
+  document.getElementById("lineSection").classList.add("hidden");
+  document.getElementById("backSection").classList.add("hidden");
+  document.getElementById("loadingBox").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
